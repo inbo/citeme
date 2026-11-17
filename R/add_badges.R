@@ -42,6 +42,31 @@ add_badges <- function(readme_path = ".", ...) {
   }
   if ("license" %in% names(dots)) {
     org <- org_list$new()$read(readme_path)
+    determine_type(readme_path) |>
+      names() -> type
+    if (type == "description") {
+      descript <- description$new(readme_path)
+      descript$get_field("License") |>
+        gsub(pattern = " \\+ file LICENSE", replacement = "") -> dots$license
+      allowed <- org$get_allowed_licenses(type = "package")
+    } else {
+      allowed <- org$get_allowed_licenses(type = "project") |>
+        c(org$get_allowed_licenses(type = "data"))
+    }
+    stopifnot(
+      "No allowed licenses found.
+See vignette(\"organisation\", package = \"citeme\")" = length(allowed) > 0
+    )
+    if (!dots$license %in% names(allowed)) {
+      dots$license <- names(allowed)[menu_first(
+        names(allowed),
+        title = paste(
+          dots$license,
+          "doesn't match with one of the allowed licenses.",
+          "Please select the license."
+        )
+      )]
+    }
     dots$license <- c(
       dots$license,
       gsub("[- ]", "_", dots$license),

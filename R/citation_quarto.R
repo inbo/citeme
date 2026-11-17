@@ -59,7 +59,7 @@ citation_quarto <- function(meta) {
   if (!has_name(yaml, "license")) {
     cit_meta$errors <- c(
       cit_meta$errors,
-      "No `license` element found in YAML"
+      paste("No `license` element found in YAML of", meta$get_path)
     )
     return(cit_meta)
   }
@@ -120,7 +120,9 @@ citation_quarto <- function(meta) {
   ) |>
     c(cit_meta$errors) -> cit_meta$errors
   c(
-    "No `publication_type` element found"[!has_name(yaml, "publication_type")]
+    paste("No `publication_type` element found in YAML of", meta$get_path)[
+      !has_name(yaml, "publication_type")
+    ]
   ) |>
     c(cit_meta$notes) -> cit_meta$notes
   cit_meta$meta$community <- split_community(cit_meta$meta$community)

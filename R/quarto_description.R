@@ -18,7 +18,7 @@ quarto_description <- function(path) {
     description$errors <- c(
       description$errors,
       paste(
-        "No description found.",
+        sprintf("No description found in `%s`.", path),
         "Use `<!-- description: start -->` and `<!-- description: end -->`.",
         "Place these tags around the abstract."
       )

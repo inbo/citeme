@@ -22,6 +22,7 @@ coalesce(NULL)
 }
 \seealso{
 Other utils:
-\code{\link[=add_badges]{add_badges()}}
+\code{\link[=add_badges]{add_badges()}},
+\code{\link[=update_citations]{update_citations()}}
 }
 \concept{utils}

@@ -1,4 +1,5 @@
 #' @noRd
+#' @importFrom gert git_remote_list
 git_org <- function(x = ".") {
   if (!is_repository(x)) {
     return(local_git_org(x))

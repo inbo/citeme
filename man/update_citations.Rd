@@ -26,6 +26,7 @@ Update all citation files in the project.
 Other utils:
 \code{\link[=add_badges]{add_badges()}},
 \code{\link[=coalesce]{coalesce()}},
+\code{\link[=create_readme]{create_readme()}},
 \code{\link[=path_]{path_()}},
 \code{\link[=project_maintainer]{project_maintainer()}}
 }

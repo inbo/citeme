@@ -31,6 +31,7 @@ Select the relevant persons and organisations for the project
 Other utils:
 \code{\link[=add_badges]{add_badges()}},
 \code{\link[=coalesce]{coalesce()}},
+\code{\link[=create_readme]{create_readme()}},
 \code{\link[=path_]{path_()}},
 \code{\link[=update_citations]{update_citations()}}
 }

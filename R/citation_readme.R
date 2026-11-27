@@ -1,4 +1,5 @@
 #' @importFrom assertthat assert_that
+#' @importFrom gert git_remote_list
 #' @importFrom utils file_test
 citation_readme <- function(meta, org) {
   assert_that(inherits(meta, "citation_meta"))

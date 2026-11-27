@@ -1,5 +1,6 @@
 #' @importFrom assertthat assert_that
 #' @importFrom desc description
+#' @importFrom gert git_remote_list
 citation_description <- function(meta) {
   assert_that(inherits(meta, "citation_meta"))
   assert_that(meta$get_type == "package")

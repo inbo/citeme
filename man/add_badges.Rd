@@ -36,6 +36,7 @@ Writes the updated README file as a side effect.
 Other utils:
 \code{\link[=coalesce]{coalesce()}},
 \code{\link[=path_]{path_()}},
+\code{\link[=project_maintainer]{project_maintainer()}},
 \code{\link[=update_citations]{update_citations()}}
 }
 \concept{utils}

@@ -20,6 +20,7 @@ path separator.
 Other utils:
 \code{\link[=add_badges]{add_badges()}},
 \code{\link[=coalesce]{coalesce()}},
+\code{\link[=project_maintainer]{project_maintainer()}},
 \code{\link[=update_citations]{update_citations()}}
 }
 \concept{utils}

@@ -25,6 +25,7 @@ Update all citation files in the project.
 \seealso{
 Other utils:
 \code{\link[=add_badges]{add_badges()}},
-\code{\link[=coalesce]{coalesce()}}
+\code{\link[=coalesce]{coalesce()}},
+\code{\link[=path_]{path_()}}
 }
 \concept{utils}

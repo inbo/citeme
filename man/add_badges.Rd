@@ -35,6 +35,7 @@ Writes the updated README file as a side effect.
 \seealso{
 Other utils:
 \code{\link[=coalesce]{coalesce()}},
+\code{\link[=path_]{path_()}},
 \code{\link[=update_citations]{update_citations()}}
 }
 \concept{utils}

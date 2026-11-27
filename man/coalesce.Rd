@@ -23,6 +23,7 @@ coalesce(NULL)
 \seealso{
 Other utils:
 \code{\link[=add_badges]{add_badges()}},
+\code{\link[=path_]{path_()}},
 \code{\link[=update_citations]{update_citations()}}
 }
 \concept{utils}

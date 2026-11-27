@@ -38,6 +38,7 @@ Other organisation:
 \code{\link[=new_org_list]{new_org_list()}},
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }

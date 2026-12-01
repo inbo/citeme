@@ -19,8 +19,12 @@ spdx_license <- function(license) {
     list(
       license = spdx_license$components,
       notes = paste(
-        "The license in YAML has no valid SPDX identifier.",
-        "Please check https://spdx.org/licenses/ for valid identifiers.",
+        "We could not convert the license in a valid SPDX identifier.",
+        "Use the code below to check the licenses in your organisation.",
+        "```",
+        "my_org <- citeme::org_list$new()$read()",
+        "names(my_org$get_allowed_licenses(type = \"all\"))",
+        "```",
         sep = "\n"
       )
     )

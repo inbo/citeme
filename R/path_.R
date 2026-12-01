@@ -5,6 +5,7 @@
 #' @param ... character vectors passed to `file.path()`.
 #' @return A character vector of file paths.
 #' @family utils
+#' @export
 path_ <- function(...) {
   dots <- list(...)
   dots$fsep <- "/"

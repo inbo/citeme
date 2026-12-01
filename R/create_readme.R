@@ -143,7 +143,7 @@ create_readme <- function(
     "``` r",
     sprintf("library(%s)", repo_name),
     "## basic example code",
-    "```",
+    "```"
   ) |>
     writeLines(path_(path, "README.md"))
   add_badges(

@@ -93,5 +93,5 @@ update_citations <- function(root, fail = c("error", "warning", "note")) {
     as.list() -> problems
   problems[c(TRUE, fail %in% c("warning", "note"), fail == "note")] |>
     do.call(what = stopifnot)
-  return(invisble(NULL))
+  return(invisible(NULL))
 }

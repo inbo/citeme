@@ -10,12 +10,19 @@
 * `individual2badge()` separates role and affiliation footnotes with a space to
   make distinguishable for persons.
 * New `get_token()` function.
+* `update_citations()` gains an `ignore` argument to skip files and
+  directories.
+  Paths are relative to `root` and may contain glob patterns.
+  Ignoring a directory also ignores its subdirectories.
+* `update_citations()` uses the current working directory as default `root`.
 
 ## Bugfixes
 
 * Fix license badges with spaces in the license name.
 * Fix `.zenodo.json` roles.
 * Fix the detection of modified citation files.
+* `update_citations()` only matches exact file names (e.g. no longer
+  `oldREADME.md`).
 
 # citeme 0.1.4
 

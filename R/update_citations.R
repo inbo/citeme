@@ -1,26 +1,48 @@
 #' Update all citation files in the project.
 #' @param root the root of the files to check.
+#' Defaults to the current working directory.
 #' Looks recursively for `README.md`, `DESCRIPTION`, `_quarto.yml`, `index.md`,
 #' `index.qmd` or `index.Rmd`.
 #' @param fail When should the function fail.
 #' `"error"`: at least one error occurs.
 #' `"warning"`: at least one error or warning occurs.
 #' `"note"`: at least one error, warning or note occurs.
+#' @param ignore An optional character vector of paths to ignore, relative to
+#' `root`.
+#' Paths can be files or directories and may contain glob patterns
+#' (e.g. `"archive/*"` or `"*/README.md"`).
+#' Ignoring a directory also ignores all its subdirectories.
+#' Note that `*` also matches `/`.
 #' @return invisible `NULL` or an error in case of a failure
 #' @importFrom stats setNames
+#' @importFrom utils glob2rx
 #' @export
 #' @family utils
-update_citations <- function(root, fail = c("error", "warning", "note")) {
+update_citations <- function(
+  root = ".",
+  fail = c("error", "warning", "note"),
+  ignore = character(0)
+) {
   fail <- match.arg(fail)
+  stopifnot(
+    "`ignore` must be a character vector" = is.character(ignore),
+    "`ignore` must not contain missing values" = !anyNA(ignore)
+  )
+  # Escape the dots and anchor the pattern so only exact file names match.
   c(
-    "DESCRIPTION", "README.md", "_quarto.yml", "index.md", "index.qmd",
+    "DESCRIPTION",
+    "README.md",
+    "_quarto.yml",
+    "index.md",
+    "index.qmd",
     "index.Rmd"
   ) |>
+    gsub(pattern = ".", replacement = "\\.", fixed = TRUE) |>
     paste(collapse = "|") |>
-    sprintf(fmt = "(%s)") |>
-    list.files(path = root, recursive = TRUE) |>
-    dirname() |>
-    unique() -> to_update
+    sprintf(fmt = "^(%s)$") |>
+    list.files(path = root, recursive = TRUE) -> relevant
+  relevant <- relevant[!is_ignored(relevant, ignore = ignore)]
+  to_update <- unique(dirname(relevant))
   if (length(to_update) == 0) {
     warning("no relevant files found")
     return(invisible(NULL))

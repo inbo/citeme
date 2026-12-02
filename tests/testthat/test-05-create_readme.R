@@ -8,7 +8,8 @@ test_that("create readme", {
   on.exit(unlink(path, recursive = TRUE), add = TRUE)
   gert::git_init(path = path)
   gert::git_remote_add(
-    "https://github.com/inbo/checklist_dummy.git", repo = path
+    "https://github.com/inbo/checklist_dummy.git",
+    repo = path
   )
 
   stub(

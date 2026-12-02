@@ -4,10 +4,15 @@
 \alias{update_citations}
 \title{Update all citation files in the project.}
 \usage{
-update_citations(root, fail = c("error", "warning", "note"))
+update_citations(
+  root = ".",
+  fail = c("error", "warning", "note"),
+  ignore = character(0)
+)
 }
 \arguments{
 \item{root}{the root of the files to check.
+Defaults to the current working directory.
 Looks recursively for \code{README.md}, \code{DESCRIPTION}, \verb{_quarto.yml}, \code{index.md},
 \code{index.qmd} or \code{index.Rmd}.}
 
@@ -15,6 +20,13 @@ Looks recursively for \code{README.md}, \code{DESCRIPTION}, \verb{_quarto.yml}, 
 \code{"error"}: at least one error occurs.
 \code{"warning"}: at least one error or warning occurs.
 \code{"note"}: at least one error, warning or note occurs.}
+
+\item{ignore}{An optional character vector of paths to ignore, relative to
+\code{root}.
+Paths can be files or directories and may contain glob patterns
+(e.g. \code{"archive/*"} or \code{"*/README.md"}).
+Ignoring a directory also ignores all its subdirectories.
+Note that \code{*} also matches \code{/}.}
 }
 \value{
 invisible \code{NULL} or an error in case of a failure

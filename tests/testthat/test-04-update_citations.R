@@ -61,8 +61,27 @@ create_project <- function(env = parent.frame()) {
 }
 
 visited_folders <- function(visited, root) {
-  sort(sub(paste0("^", root, "/"), "", visited$paths))
+  prefix <- paste0(root, "/")
+  paths <- visited$paths
+  inside <- startsWith(paths, prefix)
+  paths[inside] <- substring(paths[inside], nchar(prefix) + 1L)
+  sort(paths)
 }
+
+test_that("visited_folders strips literal root prefixes", {
+  root <- tempfile()
+  visited <- list(
+    paths = c(
+      paste0(root, "/."),
+      paste0(root, "/a/b"),
+      paste0(root, "-other/a")
+    )
+  )
+  expect_identical(
+    visited_folders(visited, root),
+    sort(c(".", "a/b", paste0(root, "-other/a")))
+  )
+})
 
 test_that("update_citations finds only exact file names", {
   visited <- mock_citation_meta()

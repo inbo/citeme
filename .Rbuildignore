@@ -1,3 +1,4 @@
+(.+/)*.quarto$
 ^.*\.Rproj$
 ^CITATION\.cff$
 ^LICENSE.md$
@@ -7,16 +8,17 @@
 ^\.Rproj\.user$
 ^\.github$
 ^\.httr-oauth$
+^\.posit$
 ^\.vscode$
 ^\.zenodo\.json$
 ^_pkgdown.yml$
 ^_pkgdown\.yml$
 ^checklist.yml$
 ^codecov\.yml$
+^cran_comments\.md$
 ^data-raw$
 ^docs$
 ^man-roxygen$
 ^organisation.yml$
 ^pkgdown$
-(.+/)*.quarto$
 ^vignettes/*_files$

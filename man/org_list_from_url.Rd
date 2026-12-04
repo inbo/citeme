@@ -27,6 +27,11 @@ If it is, it returns the cached version.
 If not, it attempts to retrieve the organisation list from the specified git
 URL and caches it for future use.
 }
+\examples{
+\dontrun{
+org_list_from_url("https://github.com/inbo/citeme")
+}
+}
 \seealso{
 Other organisation:
 \code{\link[=cache_org]{cache_org()}},
@@ -37,6 +42,7 @@ Other organisation:
 \code{\link[=new_org_list]{new_org_list()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }

@@ -16,6 +16,11 @@ Returns an empty data.frame if no organisations are stored.
 This function retrieves organisation information that was previously stored
 using \code{store_organisations()}.
 }
+\examples{
+\dontrun{
+stored_organisations()
+}
+}
 \seealso{
 Other organisation:
 \code{\link[=cache_org]{cache_org()}},
@@ -27,6 +32,7 @@ Other organisation:
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}}
 }
 \concept{organisation}

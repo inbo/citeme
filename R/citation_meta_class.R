@@ -13,8 +13,16 @@ citation_meta <- R6Class(
     #' @param path The path to the root of the project or the file from which to
     #' extract citation metadata.
     #' @importFrom assertthat assert_that is.flag is.string noNA
+    #' @importFrom utils file_test
     initialize = function(path = ".") {
       assert_that(is.string(path), noNA(path))
+      stopifnot(
+        "`path` must be an existing file or directory" = file_test(
+          "-f",
+          path
+        ) ||
+          file_test("-d", path)
+      )
       normalizePath(path, winslash = "/", mustWork = TRUE) |>
         determine_type() -> private$path
       if (length(private$path) == 0) {

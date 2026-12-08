@@ -1,5 +1,6 @@
 #' @title The `citation_meta` R6 class
 #' @description A class which contains citation information.
+#' @return A `citation_meta` [R6][R6::R6Class] object.
 #' @export
 #' @importFrom R6 R6Class
 #' @importFrom utils file_test
@@ -12,8 +13,16 @@ citation_meta <- R6Class(
     #' @param path The path to the root of the project or the file from which to
     #' extract citation metadata.
     #' @importFrom assertthat assert_that is.flag is.string noNA
+    #' @importFrom utils file_test
     initialize = function(path = ".") {
       assert_that(is.string(path), noNA(path))
+      stopifnot(
+        "`path` must be an existing file or directory" = file_test(
+          "-f",
+          path
+        ) ||
+          file_test("-d", path)
+      )
       normalizePath(path, winslash = "/", mustWork = TRUE) |>
         determine_type() -> private$path
       if (length(private$path) == 0) {

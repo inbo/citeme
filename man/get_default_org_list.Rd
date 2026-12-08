@@ -20,6 +20,11 @@ This function retrieves the default organisation list from the
 The \code{origin} of the repository is used to determine the root URL of the
 organisation.
 }
+\examples{
+\dontrun{
+get_default_org_list()
+}
+}
 \seealso{
 Other organisation:
 \code{\link[=cache_org]{cache_org()}},
@@ -30,6 +35,7 @@ Other organisation:
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }

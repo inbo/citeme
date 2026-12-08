@@ -1,0 +1,92 @@
+---
+title: "Checking Citations with GitHub Actions"
+vignette: >
+  %\VignetteIndexEntry{Checking Citations with GitHub Actions}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Introduction
+
+`update_citations()` regenerates the citation files (`CITATION.cff`, `.zenodo.json` and `inst/CITATION`) from the main source of citation information in your project.
+Running it by hand is easy to forget.
+The [`check_citation`](https://github.com/inbo/actions/tree/main/check_citation) GitHub Action runs `update_citations()` automatically on GitHub, so outdated citation files or metadata problems show up as a failed check.
+
+The action is meant for projects that use `citeme` but not [`checklist`](https://github.com/inbo/checklist).
+The `check_pkg` and `check_project` actions of `checklist` already include the same checks.
+
+## Minimal workflow
+
+Create the file `.github/workflows/check_citation.yml` in your repository with the content below.
+Commit and push it.
+GitHub then runs the check on every push.
+
+```yaml
+name: check citation
+
+on: push
+
+jobs:
+  check-citation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: inbo/actions/check_citation@main
+```
+
+## Options
+
+The action has four inputs.
+The first three match the arguments of `update_citations()`.
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `path` | `"."` | Folder to check, relative to the repository root. Matches the `root` argument. |
+| `fail` | `"note"` | Fail on at least one `"error"`, `"warning"` or `"note"`. Matches the `fail` argument. |
+| `ignore` | `""` | Paths to ignore, relative to `path`, one per line. Accepts glob patterns. Ignoring a folder also ignores its subfolders. Matches the `ignore` argument. |
+| `extra_repositories` | `"https://cranhaven.r-universe.dev https://inbo.r-universe.dev"` | Space-separated extra package repositories. |
+
+The `ignore` input needs a recent version of `citeme`.
+
+## Full workflow
+
+This example checks only the `source` folder.
+It fails on warnings and errors, but not on notes.
+It skips everything in `archive` and every `README.md` in a subfolder.
+
+```yaml
+name: check citation
+
+on: push
+
+jobs:
+  check-citation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: inbo/actions/check_citation@main
+        with:
+          path: "source"
+          extra_repositories: "https://inbo.r-universe.dev"
+          fail: "warning"
+          ignore: |
+            archive/*
+            */README.md
+```
+
+## Which version of citeme is used?
+
+The action installs only `citeme` and its dependencies.
+When your project has an `renv.lock` file that lists `citeme`, the action uses that version.
+Otherwise it installs the `main` branch of `inbo/citeme`.
+
+## Reproducing a failure locally
+
+When the check fails, run the same command in R from the root of your repository.
+Use the same values as in the workflow.
+
+```r
+library(citeme)
+update_citations("source", fail = "warning", ignore = c("archive/*", "*/README.md"))
+```
+
+This updates the citation files and prints the problems.
+Fix the problems, then commit the updated files and push them again.

@@ -27,6 +27,17 @@ A data.frame with individual information.
 Reuse existing individual information or add a new individual.
 Allows to update existing individual information.
 }
+\details{
+\code{citeme} stores the information of the individuals on your machine.
+The file \code{individuals.txt} is store in the \code{citeme} data folder.
+The location of this folder is defined by
+\code{R_user_dir("citeme", which = "data")}.
+}
+\examples{
+\dontrun{
+select_individual(lang = "en-GB")
+}
+}
 \seealso{
 Other individual:
 \code{\link[=add_individual]{add_individual()}},

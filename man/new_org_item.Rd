@@ -17,6 +17,14 @@ An \code{org_item} object.
 \description{
 Interactively create a new \code{org_item}
 }
+\examples{
+\dontrun{
+new_org_item(
+  languages = c("en-GB", "nl-BE"),
+  licenses = c("MIT" = "https://example.com/mit.md")
+)
+}
+}
 \seealso{
 Other organisation:
 \code{\link[=cache_org]{cache_org()}},
@@ -27,6 +35,7 @@ Other organisation:
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }

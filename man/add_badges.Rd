@@ -11,6 +11,10 @@ add_badges(readme_path = ".", ...)
 
 \item{...}{Additional arguments}
 }
+\value{
+Invisibly returns \code{NULL}.
+Writes the updated README file as a side effect.
+}
 \description{
 \itemize{
 \item \code{doi}: add a DOI badge
@@ -30,6 +34,10 @@ add_badges(readme_path = ".", ...)
 }
 \seealso{
 Other utils:
-\code{\link[=coalesce]{coalesce()}}
+\code{\link[=coalesce]{coalesce()}},
+\code{\link[=create_readme]{create_readme()}},
+\code{\link[=path_]{path_()}},
+\code{\link[=project_maintainer]{project_maintainer()}},
+\code{\link[=update_citations]{update_citations()}}
 }
 \concept{utils}

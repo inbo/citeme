@@ -1,0 +1,9 @@
+name: check citation
+
+on: push
+
+jobs:
+  check-citation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: inbo/actions/check_citation@main

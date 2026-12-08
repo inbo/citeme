@@ -17,6 +17,12 @@ This function stores organisation information locally for later retrieval.
 The organisations are stored in a tab-separated file in the user's data
 directory.
 }
+\examples{
+\dontrun{
+org <- org_list$new()$read()
+store_organisations(org)
+}
+}
 \seealso{
 Other organisation:
 \code{\link[=cache_org]{cache_org()}},
@@ -28,6 +34,7 @@ Other organisation:
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }
 \concept{organisation}

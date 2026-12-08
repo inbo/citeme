@@ -11,9 +11,17 @@ new_org_list(git)
 organisation.
 E.g. \code{"https://github.com/inbo"}}
 }
+\value{
+An \code{\link{org_list}} object containing the selected organisations.
+}
 \description{
 An interactive alternative for \code{org_list$new()}.
 Reuses available organisations where possible.
+}
+\examples{
+\dontrun{
+new_org_list(git = "https://github.com/inbo")
+}
 }
 \seealso{
 \code{\link{org_list}}, \code{\link{org_item}}
@@ -27,6 +35,7 @@ Other organisation:
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }

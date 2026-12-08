@@ -26,6 +26,11 @@ For other URLs, it checks if a public \code{citeme} repository exists and clones
 it to retrieve the organisation list.
 The cached organisation list is stored in a specified configuration folder.
 }
+\examples{
+\dontrun{
+cache_org("https://github.com/inbo")
+}
+}
 \seealso{
 Other organisation:
 \code{\link[=get_available_organisations]{get_available_organisations()}},
@@ -36,6 +41,7 @@ Other organisation:
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }

@@ -16,6 +16,11 @@ configuration files and locally stored organisations.
 It returns a list containing the names, languages, licenses, ORCID, Zenodo,
 ROR, website, and logo of the available organisations.
 }
+\examples{
+\dontrun{
+get_available_organisations()
+}
+}
 \seealso{
 Other organisation:
 \code{\link[=cache_org]{cache_org()}},
@@ -26,6 +31,7 @@ Other organisation:
 \code{\link[=org_list_from_url]{org_list_from_url()}},
 \code{\link[=organisation2df]{organisation2df()}},
 \code{\link[=select_license]{select_license()}},
+\code{\link[=select_rightsholder_funder]{select_rightsholder_funder()}},
 \code{\link[=store_organisations]{store_organisations()}},
 \code{\link[=stored_organisations]{stored_organisations()}}
 }

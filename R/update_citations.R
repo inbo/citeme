@@ -14,6 +14,20 @@
 #' Ignoring a directory also ignores all its subdirectories.
 #' Note that `*` also matches `/`.
 #' @return invisible `NULL` or an error in case of a failure
+#' @section Continuous integration:
+#' Run `update_citations()` automatically on every push with the
+#' `check_citation` GitHub Action
+#' (<https://github.com/inbo/actions/tree/main/check_citation>).
+#' The action fails when `update_citations()` returns an error, for example
+#' when the citation files are outdated.
+#' Its `path`, `fail` and `ignore` inputs correspond to the `root`, `fail`
+#' and `ignore` arguments.
+#' See `vignette("github_action", package = "citeme")` for a worked example.
+#' @examples
+#' \dontrun{
+#' # Fail when at least one warning or error occurs
+#' update_citations(".", fail = "warning", ignore = "archive/*")
+#' }
 #' @importFrom stats setNames
 #' @importFrom utils glob2rx
 #' @export

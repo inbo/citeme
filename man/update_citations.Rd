@@ -34,6 +34,24 @@ invisible \code{NULL} or an error in case of a failure
 \description{
 Update all citation files in the project.
 }
+\section{Continuous integration}{
+
+Run \code{update_citations()} automatically on every push with the
+\code{check_citation} GitHub Action
+(\url{https://github.com/inbo/actions/tree/main/check_citation}).
+The action fails when \code{update_citations()} returns an error, for example
+when the citation files are outdated.
+Its \code{path}, \code{fail} and \code{ignore} inputs correspond to the \code{root}, \code{fail}
+and \code{ignore} arguments.
+See \code{vignette("github_action", package = "citeme")} for a worked example.
+}
+
+\examples{
+\dontrun{
+# Fail when at least one warning or error occurs
+update_citations(".", fail = "warning", ignore = "archive/*")
+}
+}
 \seealso{
 Other utils:
 \code{\link[=add_badges]{add_badges()}},

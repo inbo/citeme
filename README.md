@@ -150,10 +150,32 @@ add_individual(".", role = "aut")
 add_badges(".")
 ```
 
+## Check citations automatically with GitHub Actions
+
+Use the [`check_citation`](https://github.com/inbo/actions/tree/main/check_citation) action to run `update_citations()` on every push.
+The workflow fails when the citation files are outdated or the metadata contains problems.
+Save the workflow below as `.github/workflows/check_citation.yml`:
+
+``` yaml
+name: check citation
+
+on: push
+
+jobs:
+  check-citation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: inbo/actions/check_citation@main
+```
+
+Projects that use [`checklist`](https://github.com/inbo/checklist) don't need this action, because `check_pkg` and `check_project` include the same checks.
+See `vignette("github_action", package = "citeme")` for all options.
+
 ## Learn more
 
 The vignettes cover the main topics in detail:
 
+- `vignette("github_action", package = "citeme")` for checking citations with GitHub Actions.
 - `vignette("organisation", package = "citeme")` for organisation lists and their rules.
 - `vignette("individuals", package = "citeme")` for storing and reusing person information.
 - `vignette("interactive_input", package = "citeme")` for the interactive prompts and validation helpers.

@@ -6,7 +6,4 @@ jobs:
   check-citation:
     runs-on: ubuntu-latest
     steps:
-      - uses: inbo/actions/check_citation@citeme
-        with:
-          ignore: |
-              docs
+      - uses: inbo/actions/check_citation@main

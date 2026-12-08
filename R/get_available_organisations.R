@@ -69,9 +69,9 @@ get_available_organisations <- function() {
     unlist() -> licenses
   unname(orgnames) |>
     unlist() |>
-    names() |>
     unique() |>
     sort() -> languages
+  languages <- c(languages, "en-GB"[length(languages) == 0])
 
   # Add locally stored organisations
   stored <- stored_organisations()

@@ -16,6 +16,12 @@ Writes the individual details to the user data directory as a side effect.
 \description{
 Store individual details for later usage
 }
+\details{
+\code{citeme} stores the information of the individuals on your machine.
+The file \code{individuals.txt} is store in the \code{citeme} data folder.
+The location of this folder is defined by
+\code{R_user_dir("citeme", which = "data")}.
+}
 \examples{
 \dontrun{
 store_individuals()

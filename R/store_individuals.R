@@ -1,4 +1,7 @@
 #' Store individual details for later usage
+#'
+#' @template individual_location
+#'
 #' @param x Path to a project
 #' @return Invisibly returns `NULL`.
 #' Writes the individual details to the user data directory as a side effect.

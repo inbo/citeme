@@ -2,6 +2,7 @@
 #'
 #' Reuse existing individual information or add a new individual.
 #' Allows to update existing individual information.
+#' @template individual_location
 #' @return A data.frame with individual information.
 #' @param email An optional email address.
 #' When given and it matches with a single person, the function immediately
